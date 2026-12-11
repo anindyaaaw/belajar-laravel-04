@@ -13,11 +13,14 @@ Route::get('/test', function () {
     ], 200);
 });
 
+Route::apiResource('products', ProductApiController::class);
+Route::apiResource('categories', CategoryApiController::class);
+
 // 2. Endpoint REST API Produk (Tabel products - Model Product)
-Route::get('/products', [ProductApiController::class, 'index'])->name('api.products.index');
-Route::get('/products/{id}', [ProductApiController::class, 'show'])->name('api.products.show');
+// Route::get('/products', [ProductApiController::class, 'index'])->name('api.products.index');
+// Route::get('/products/{id}', [ProductApiController::class, 'show'])->name('api.products.show');
 
 // 3. Endpoint REST API Kategori Produk (Tabel category_product - Model CategoryProduct)
-Route::get('/categories', [CategoryApiController::class, 'index'])->name('api.categories.index');
-Route::get('/categories/{id}', [CategoryApiController::class, 'show'])->name('api.categories.show');
+// Route::get('/categories', [CategoryApiController::class, 'index'])->name('api.categories.index');
+// Route::get('/categories/{id}', [CategoryApiController::class, 'show'])->name('api.categories.show');
 
